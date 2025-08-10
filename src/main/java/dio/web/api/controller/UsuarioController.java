@@ -20,12 +20,16 @@ public class UsuarioController {
     public Usuario getOne(@PathVariable("username") String username){
         return repository.findByUsername(username);
     }
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/{id}") // Nesse caso, use o Postman para testar a função 'DELETE'
     public void deleteUser(@PathVariable("id") Integer id){
         repository.deleteById(id);
     }
-    @PostMapping()
+    @PostMapping() // Nesse caso, use o Postman para testar a função 'POST': POST -> Body -> raw -> JSON
     public void postUser(@RequestBody Usuario usuario){
+        repository.save(usuario);
+    }
+    @PutMapping() // Nesse caso, use o Postman para testar a função 'PUT'
+    public void putUser(@RequestBody Usuario usuario){
         repository.save(usuario);
     }
 }
